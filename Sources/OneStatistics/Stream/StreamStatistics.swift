@@ -1,6 +1,5 @@
 import Foundation
 import SafeEnum
-import CCTVThings
 
 /// Statistics for a single video or audio stream.
 public struct StreamStatistics: Codable, Equatable, Sendable {

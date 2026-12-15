@@ -1,6 +1,5 @@
 import Testing
 import Foundation
-import CCTVThings
 @testable import OneStatistics
 
 @Test func decodeStreamStatisticsBitrateMegabitsPerSecond() throws {
@@ -113,6 +112,25 @@ import CCTVThings
 @Test func decodeEmptyResponse() throws {
     let response = try JSONDecoder().decode(StreamStatisticResponse.self, from: Data("{}".utf8))
     #expect(response.streams.isEmpty)
+}
+
+@Test func unknownFourCCSurvivesDecodeAndEncode() throws {
+    let json = """
+    {
+        "bitrate": 128,
+        "fps": 30,
+        "height": 360,
+        "mediaType": 2,
+        "streamType": 123456789,
+        "width": 640
+    }
+    """
+    let stream = try JSONDecoder().decode(StreamStatistics.self, from: Data(json.utf8))
+    #expect(stream.streamType.rawValue == 123_456_789)
+
+    let encoded = try JSONEncoder().encode(stream)
+    let decodedAgain = try JSONDecoder().decode(StreamStatistics.self, from: encoded)
+    #expect(decodedAgain.streamType.rawValue == 123_456_789)
 }
 
 @Test func decodeInvalidJSONReturnsEmptyStreams() throws {

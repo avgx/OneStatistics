@@ -20,7 +20,6 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/avgx/CCTVThings.git", from: "1.0.0"),
         .package(url: "https://github.com/avgx/RequestResponse.git", from: "2.0.0"),
         .package(url: "https://github.com/avgx/SafeEnum.git", from: "1.0.0"),
     ],
@@ -28,7 +27,6 @@ let package = Package(
         .target(
             name: "OneStatistics",
             dependencies: [
-                .product(name: "CCTVThings", package: "CCTVThings"),
                 .product(name: "RequestResponse", package: "RequestResponse"),
                 .product(name: "SafeEnum", package: "SafeEnum"),
             ]
@@ -37,7 +35,6 @@ let package = Package(
             name: "OneStatisticsTests",
             dependencies: [
                 "OneStatistics",
-                .product(name: "CCTVThings", package: "CCTVThings"),
                 .product(name: "RequestResponse", package: "RequestResponse"),
                 .product(name: "SafeEnum", package: "SafeEnum"),
                 

@@ -10,7 +10,6 @@ Swift package for VMS **statistics** APIs (`/statistics`, `/statistics/webserver
 | Package | Role |
 |---------|------|
 | [RequestResponse](https://github.com/avgx/RequestResponse) | `StatisticsApi` returns `Request<…>` |
-| [CCTVThings](https://github.com/avgx/CCTVThings) | `FourCC`, `Resolution` |
 | [SafeEnum](https://github.com/avgx/SafeEnum) | Tolerant `mediaType` decoding |
 
 ## Module layout
@@ -18,11 +17,16 @@ Swift package for VMS **statistics** APIs (`/statistics`, `/statistics/webserver
 ```
 Sources/OneStatistics/
 ├── API/           StatisticsApi, AccessPoint
-├── Stream/        StreamStatistics, StreamStatisticResponse, MediaType
+├── Stream/        StreamStatistics, StreamStatisticResponse, MediaType,
+│                  FourCC, Resolution, AspectRatio
 └── Webserver/     WebserverStatistics
 ```
 
 ## API
+
+`FourCC`, `Resolution`, and `AspectRatio` are defined by `OneStatistics`.
+Clients that used these types from `CCTVThings` should import and qualify them
+from `OneStatistics` instead.
 
 | Method | HTTP | Response |
 |--------|------|----------|
